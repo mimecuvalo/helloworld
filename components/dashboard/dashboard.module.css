@@ -258,6 +258,12 @@
   min-height: 33vh;
 }
 
+/* Held to the wysiwyg's height whichever tab is open, so switching to the
+   shorter options form doesn't collapse the composer and jolt the page. */
+.composer [role='tabpanel'] {
+  min-height: calc(33vh + 32px);
+}
+
 .feed {
   width: 100%;
 }
@@ -265,7 +271,9 @@
 .feedHeader {
   position: sticky;
   top: 8px;
-  z-index: var(--z-above-page, 10);
+  /* Above the item headers and footers (z-index 1), which otherwise come later
+     in the tree and slide over the title. */
+  z-index: 2;
   background: var(--hw-bg);
   border: 1px solid var(--hw-primary-light);
   box-shadow:

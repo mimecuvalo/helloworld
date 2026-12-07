@@ -25,6 +25,26 @@ export default function DashboardFeed({
     userRemote?.sortType
   );
   const sentinelRef = useRef<HTMLDivElement | null>(null);
+  const feedRef = useRef<HTMLDivElement | null>(null);
+  const headerRef = useRef<HTMLHeadingElement | null>(null);
+  const hasHeader = !!(userRemote || query);
+
+  // On a single column the post headers stick at the same spot as the feed
+  // title; they have to know how tall it is to stack beneath it instead.
+  useEffect(() => {
+    const feedEl = feedRef.current;
+    const headerEl = headerRef.current;
+    if (!feedEl) return;
+    if (!headerEl) {
+      feedEl.style.removeProperty('--feed-header-height');
+      return;
+    }
+    const observer = new ResizeObserver(() => {
+      feedEl.style.setProperty('--feed-header-height', `${headerEl.offsetHeight}px`);
+    });
+    observer.observe(headerEl);
+    return () => observer.disconnect();
+  }, [hasHeader, isPending]);
 
   useEffect(() => {
     const el = sentinelRef.current;
@@ -44,9 +64,9 @@ export default function DashboardFeed({
   const breakpointColumnsObj = { default: 3, 960: 1 };
 
   return (
-    <div className={styles.feed}>
-      {userRemote || query ? (
-        <h1 className={styles.feedHeader}>
+    <div ref={feedRef} className={styles.feed}>
+      {hasHeader ? (
+        <h1 ref={headerRef} className={styles.feedHeader}>
           {userRemote ? (
             <a href={userRemote.profileUrl} target="_blank" rel="noreferrer noopener" className="notranslate">
               {userRemote.username}

@@ -54,7 +54,10 @@ export default function DashboardPage({ user }: { user: DashboardUser }) {
       setUserRemote(feed);
     }
     setIsMenuOpen(false);
-    window.scrollTo(0, 0);
+    // Instant, overriding the smooth scroll-behavior set globally: items mark
+    // themselves read as the page scrolls past them, so an animated trip back to
+    // the top would sweep through the new feed and mark it read on the way.
+    window.scrollTo({ top: 0, behavior: 'instant' });
   };
 
   return (

@@ -827,7 +827,7 @@
 
 @media (max-width: 960px) {
   .feedItem .itemHeader {
-    top: 8px;
+    top: calc(8px + var(--feed-header-height, 0px));
     margin-top: -1px;
     border-top: 1px solid var(--hw-primary-light);
   }

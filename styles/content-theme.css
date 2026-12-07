@@ -88,6 +88,14 @@
   min-height: 1lh;
 }
 
+/* globals.css zeroes every margin and padding, which takes the UA indent off
+   a blockquote and leaves it indistinguishable from the prose around it. */
+.hw-content-theme blockquote {
+  margin-block: 4px;
+  padding-left: 16px;
+  border-left: 1px solid var(--hw-secondary);
+}
+
 .hw-content-theme figure img:hover {
   outline: 3px solid var(--hw-primary);
 }
